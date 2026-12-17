@@ -1,0 +1,26 @@
+[project]
+name = "ai4i-predictive-maintenance"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "category-encoders>=2.8.1",
+    "imbalanced-learn>=0.14.2",
+    "ipykernel>=7.3.0",
+    "joblib>=1.6.0",
+    "jupyter>=1.1.1",
+    "jupyterlab>=4.6.7",
+    "matplotlib>=3.10.9",
+    "notebook>=7.6.6",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "pytest>=9.2.0",
+    "pyyaml>=6.0.5",
+    "scikit-learn>=1.7.2",
+    "seaborn>=0.13.2",
+    "streamlit>=1.65.0",
+    "torch>=2.14.1",
+    "torchaudio>=2.11.1",
+    "torchvision>=0.29.2",
+]
