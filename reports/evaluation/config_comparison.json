@@ -1,0 +1,20 @@
+{
+  "training_setup": {
+    "optimizer": "AdamW (weight_decay=1e-4)",
+    "batch_size": 64,
+    "max_epochs": 60,
+    "loss_model_1": "BCEWithLogitsLoss (pos_weight)",
+    "loss_model_2": "BCEWithLogitsLoss (per-mode sqrt(neg/pos) pos_weight)",
+    "split": "70 / 15 / 15 stratified (Train / Validation / Test)"
+  },
+  "model_1": [
+    {"Configuration": "A: TabularMLP, baseline 8 features", "LR": 0.001, "pos_weight": 28.5, "Val PR-AUC": 0.6330, "Val ROC-AUC": 0.9710, "Val F1@0.50": 0.3915},
+    {"Configuration": "B: TabularMLP, engineered 12 features (selected)", "LR": 0.001, "pos_weight": 10.0, "Val PR-AUC": 0.7306, "Val ROC-AUC": 0.9786, "Val F1@0.50": 0.5811},
+    {"Configuration": "C: TabularResNet, engineered 12 features", "LR": 0.0005, "pos_weight": 10.0, "Val PR-AUC": 0.7248, "Val ROC-AUC": 0.9778, "Val F1@0.50": 0.6418}
+  ],
+  "model_2": [
+    {"Configuration": "From scratch", "LR": 0.001, "Val Macro PR-AUC": 0.4830, "Val 4-mode PR-AUC": 0.5970, "Val Macro F1@0.50": 0.3933},
+    {"Configuration": "Frozen Model 1 backbone", "LR": 0.002, "Val Macro PR-AUC": 0.4092, "Val 4-mode PR-AUC": 0.5102, "Val Macro F1@0.50": null},
+    {"Configuration": "Fine-tuned Model 1 backbone (selected)", "LR": 0.0005, "Val Macro PR-AUC": 0.5216, "Val 4-mode PR-AUC": 0.6477, "Val Macro F1@0.50": 0.4226}
+  ]
+}
