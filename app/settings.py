@@ -62,10 +62,12 @@ PHYSICS_HINTS = {
     "Overstrain_Ratio": "OSF risk if > 1",
 }
 
-# ---- About page: fill these in ---------------------------------------------
+# ---- About page: fill in contributions and GitHub URL ----------------------
 GITHUB_URL = "https://github.com/<your-username>/<your-repo>"
 TEAM = [
-    {"Name": "<Team member 1 name>", "ID": "<ID>", "Contribution": "<what they did>"},
-    {"Name": "<Team member 2 name>", "ID": "<ID>", "Contribution": "<what they did>"},
-    {"Name": "<Team member 3 name>", "ID": "<ID>", "Contribution": "<what they did>"},
+    {"Name": "Yousef Khaled", "ID": "230399", "Contribution": "<what they did>"},
+    {"Name": "Ahmed Maher",   "ID": "230429", "Contribution": "<what they did>"},
+    {"Name": "Yousef Rady",   "ID": "230400", "Contribution": "<what they did>"},
+    {"Name": "Farah Ahmed",   "ID": "230238", "Contribution": "<what they did>"},
+    {"Name": "Hajer Fathi",   "ID": "230423", "Contribution": "<what they did>"},
 ]
