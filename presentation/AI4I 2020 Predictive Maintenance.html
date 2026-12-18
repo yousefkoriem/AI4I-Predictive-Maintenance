@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI4I 2020 Predictive Maintenance</title>
+<meta name="claude:search" content="A cinematic slide presentation website about a physics-informed PyTorch predictive maintenance project on the AI4I 2020 milling dataset. Move through ten scenes with arrow keys, try a live failure-boundary simulator, and switch between three visual themes. Similar to a conference talk or project defense deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-skin=furnace]{--bg:#1b1412;--bg2:#271c18;--ink:#f3e9e1;--mut:#b49f93;--acc:#ff6a2b;--acc2:#ffb347;--line:#4a3830;--ok:#8fd694;color-scheme:dark}
+:root[data-skin=coolant]{--bg:#082a30;--bg2:#0d3a42;--ink:#e3f7f4;--mut:#8dbcb9;--acc:#3fe0c8;--acc2:#8fb8ff;--line:#1f5a60;--ok:#b6f08a;color-scheme:dark}
+:root[data-skin=forest]{--bg:#efe6d2;--bg2:#e3d8bf;--ink:#1f3a2a;--mut:#5d6b57;--acc:#2f6b3f;--acc2:#8a6a2f;--line:#c9bb98;--ok:#2f6b3f;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--ink);font:400 clamp(15px,1.25vw,19px)/1.55 Archivo,system-ui,sans-serif;transition:background .6s,color .6s}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.bar{position:fixed;left:0;right:0;height:5vh;background:#000;z-index:5;pointer-events:none;opacity:.85}
+.bar.t{top:0}.bar.b{bottom:0}
+.s{position:fixed;inset:0;padding:9vh 7vw 11vh;overflow-y:auto;opacity:0;visibility:hidden;transform:scale(1.04);filter:blur(10px);transition:opacity .9s,transform 1.2s cubic-bezier(.2,.7,.2,1),filter .9s,visibility 0s .9s}
+.s.on{opacity:1;visibility:visible;transform:none;filter:none;transition-delay:0s}
+.s>div.in{max-width:1180px;margin:auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:1.6rem}
+h1{font-size:clamp(40px,8.4vw,128px);line-height:.92;font-weight:800;font-stretch:125%;letter-spacing:-.02em;animation:wd 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes wd{from{font-stretch:62%;letter-spacing:.04em;opacity:0}to{font-stretch:125%;letter-spacing:-.02em;opacity:1}}
+h2{font-size:clamp(28px,4.4vw,64px);line-height:1;font-weight:800;font-stretch:110%;letter-spacing:-.015em;max-width:18ch}
+.lede{color:var(--mut);max-width:60ch;font-size:1.12em}
+.g{display:grid;gap:2rem;grid-template-columns:1fr 1fr;align-items:start}
+.g3{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.k{border-top:2px solid var(--acc);padding-top:.6rem}
+.k b{display:block;font-size:clamp(30px,4vw,58px);font-weight:800;font-stretch:115%;line-height:1;color:var(--ink)}
+.k span{color:var(--mut);font-size:.9em}
+.p{border-left:2px solid var(--line);padding-left:1rem;margin-bottom:.9rem}
+.p b{color:var(--acc2)}
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;counter-reset:n}
+.pipe div{border-top:2px solid var(--line);padding-top:.7rem;transition:border-color .3s,transform .3s;cursor:default}
+.pipe div:hover{border-color:var(--acc);transform:translateY(-4px)}
+.pipe b{display:block;font-weight:700;color:var(--acc)}
+.pipe small{color:var(--mut)}
+.row{display:grid;grid-template-columns:9.5em 1fr 4.2em;gap:.8rem;align-items:center;margin:.55rem 0}
+.row i{display:block;height:14px;background:linear-gradient(90deg,var(--acc),var(--acc2));width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.row.lo i{background:var(--line)}
+.row u{text-decoration:none;text-align:right;font-weight:700}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);padding:.35rem .9rem;border-radius:99px;cursor:pointer;transition:.2s}
+button:hover{border-color:var(--acc)}button.a{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
+.dots{display:grid;grid-template-columns:repeat(50,1fr);gap:4px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--line);transition:background .4s,box-shadow .4s}
+.dots i.f{background:var(--acc);box-shadow:0 0 10px var(--acc)}
+.sim label{display:grid;grid-template-columns:8.5em 1fr 4.5em;gap:.6rem;align-items:center;margin:.45rem 0}
+.sim output{text-align:right;font-weight:700}
+input[type=range]{accent-color:var(--acc);width:100%}
+.read{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1rem 0}
+.read div{border:1px solid var(--line);padding:.6rem .8rem;transition:.3s}
+.read div.x{border-color:var(--acc);box-shadow:0 0 22px -6px var(--acc)}
+.read b{display:block;font-size:1.5em;font-stretch:110%}
+.verdict{font-size:1.25em;font-weight:700;min-height:1.6em}
+.cm{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:300px}
+.cm div{padding:1rem;background:var(--bg2);border:1px solid var(--line)}
+.cm b{font-size:1.9em;display:block;font-stretch:115%}
+.cm .h{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--bg))}
+table{border-collapse:collapse;width:100%}
+td,th{padding:.5rem .6rem;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+th{color:var(--mut)}tr.w td{color:var(--acc);font-weight:700}
+.nav{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 1vh);z-index:6;display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:0 4vw}
+.nav .pg{flex:1;height:2px;background:var(--line)}.nav .pg i{display:block;height:100%;background:var(--acc);width:0;transition:width .6s}
+.nav .th{display:flex;gap:.3rem}.nav button{padding:.2rem .7rem;font-size:.85em}
+.who{color:var(--mut);font-size:.95em}
+@media(max-width:780px){.g{grid-template-columns:1fr}.pipe{grid-template-columns:1fr 1fr}.row{grid-template-columns:7em 1fr 3.6em}.sim label{grid-template-columns:6em 1fr 4em}.read{grid-template-columns:1fr}.s{padding:8vh 6vw 12vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}canvas#fx{display:none}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas><div class="bar t"></div><div class="bar b"></div>
+
+<section class="s on"><div class="in">
+<p class="who">Intelligent Systems Project, Department of Computer Science</p>
+<h1>AI4I 2020 Predictive Maintenance</h1>
+<p class="lede">Physics-informed PyTorch deep learning, transfer learning for multi-label failure diagnosis, and an interactive Streamlit deployment.</p>
+<p class="who">Team: Yousef Khaled (230399), Ahmed Maher (230429), Yousef Rady (230400), Farah Ahmed (230238), Hajer Fathi (230423)</p>
+<p class="who">Press → or Space to begin. T changes the theme.</p>
+</div></section>
+
+<section class="s"><div class="in">
+<h2>From raw milling telemetry to a diagnosed failure</h2>
+<p class="lede">Detect imminent machine failure, then pinpoint which physical mechanism is active.</p>
+<div class="pipe">
+<div><b>1. Data and EDA</b><small>10,000 rows, physics rules, statistical tests</small></div>
+<div><b>2. Preprocessing</b><small>70/15/15 split, scaler and encoder fit on train only</small></div>
+<div><b>3. Physics features</b><small>4 domain features, 8 to 12 dimensions</small></div>
+<div><b>4. PyTorch models</b><small>Binary detector, then transfer-learned 5-mode diagnosis</small></div>
+<div><b>5. Streamlit app</b><small>Live predict, what-if, batch scoring, SQLite logs</small></div>
+</div>
+<div class="g">
+<div class="p"><b>Challenges.</b> A 28.5:1 class imbalance, nonlinear physical boundaries, and failure modes below 1%.</div>
+<div class="p"><b>Zero leakage.</b> Encoders, scalers and thresholds are fitted on train and validation only. The test set is touched once.</div>
+</div></div></section>
+
+<section class="s"><div class="in">
+<h2>Failures are rare, and the outliers are the failures</h2>
+<div class="g">
+<div>
+<div class="g3"><div class="k"><b>10,000</b><span>observations</span></div><div class="k"><b>0 / 0</b><span>missing / duplicate</span></div><div class="k"><b>339</b><span>failures (3.39%)</span></div></div>
+<div class="p" style="margin-top:1.4rem"><b>Outliers stay.</b> IQR outliers in speed and torque fail 16% of the time against a 3% baseline, so they are kept, not clipped.</div>
+<div class="p"><b>Identifiers dropped.</b> UDI and Product ID would let the model memorize rows.</div>
+<div class="p"><b>Quirks found.</b> 24 rows trigger several mechanisms at once, 18 random-failure rows have no machine failure, and 9 failures have no mode flag.</div>
+</div>
+<div><div class="dots" id="dots"></div><p class="who" style="margin-top:.8rem">One dot per 10 machine cycles. The lit dots are the failures.</p></div>
+</div></div></section>
+
+<section class="s"><div class="in">
+<h2>Failure has sharp physical boundaries</h2>
+<p class="lede">Four engineered features encode them. Move the sliders and watch which mechanism trips.</p>
+<div class="g sim">
+<div>
+<div class="tabs" id="tier"><button data-t="11000">Tier L</button><button data-t="12000" class="a">Tier M</button><button data-t="13000">Tier H</button></div>
+<label>Air temp (K)<input id="ta" type="range" min="295" max="305" step=".1" value="298"><output></output></label>
+<label>Process temp (K)<input id="tp" type="range" min="305" max="314" step=".1" value="308.6"><output></output></label>
+<label>Speed (rpm)<input id="rp" type="range" min="1100" max="2900" step="10" value="1500"><output></output></label>
+<label>Torque (Nm)<input id="tq" type="range" min="3" max="77" step=".5" value="40"><output></output></label>
+<label>Tool wear (min)<input id="tw" type="range" min="0" max="250" step="1" value="100"><output></output></label>
+</div>
+<div>
+<div class="read"><div id="r1"><small>Temp_Diff</small><b></b><small>HDF at 8.6 K or less, below 1,380 rpm</small></div><div id="r2"><small>Power</small><b></b><small>PWF outside 3,500 to 9,000 W</small></div><div id="r3"><small>Overstrain</small><b></b><small>OSF above the tier limit</small></div></div>
+<p class="verdict" id="vd"></p>
+<p class="who" id="vn"></p>
+</div></div></div></section>
+
+<section class="s"><div class="in">
+<h2>A compact network beats a deeper one</h2>
+<div class="g">
+<div>
+<p class="lede">TabularMLP with 3,137 parameters: a 12 to 64 to 32 backbone with BatchNorm, ReLU and dropout 0.2, plus a swappable linear head. AdamW, 60 epochs, best-validation checkpoint.</p>
+<div id="b1" style="margin-top:1rem"></div>
+<p class="who">Validation PR-AUC. Physics features added +0.0976. The ResNet has 18,177 parameters, 5.8× more.</p>
+</div>
+<div>
+<div class="g3"><div class="k"><b>97.87%</b><span>accuracy</span></div><div class="k"><b>0.7978</b><span>PR-AUC</span></div><div class="k"><b>0.9801</b><span>ROC-AUC</span></div><div class="k"><b>0.7037</b><span>F1</span></div></div>
+<p class="who" style="margin:1.2rem 0 .6rem">Held-out test, 1,500 rows, threshold 0.80. Counts derived from the reported precision, recall and 51 failures.</p>
+<div class="cm"><div class="h"><small>caught</small><b>38</b></div><div><small>missed</small><b>13</b></div><div><small>false alarm</small><b>19</b></div><div><small>healthy</small><b>1,430</b></div></div>
+</div></div></div></section>
+
+<section class="s"><div class="in">
+<h2>Transfer learning diagnoses five mechanisms</h2>
+<div class="g">
+<div>
+<div class="p"><b>New head.</b> Model 1's single output becomes a 5-output sigmoid head for TWF, HDF, PWF, OSF and RNF.</div>
+<div class="p"><b>Imbalance.</b> Each mode is weighted by √(neg/pos) to keep rare-class gradients stable.</div>
+<div class="p"><b>Why fine-tuning won.</b> A frozen backbone (165 trainable parameters) was too rigid. End-to-end training at lr 5e-4 specialized the features.</div>
+</div>
+<div><div id="b2"></div><p class="who">Validation 4-mode PR-AUC, excluding random failures. Fine-tuning gained +0.0507 over training from scratch.</p></div>
+</div></div></section>
+
+<section class="s"><div class="in">
+<h2>Strong on physics, honest about noise</h2>
+<div class="g">
+<div>
+<div class="tabs" id="mt"><button data-m="3" class="a">PR-AUC</button><button data-m="2">F1</button><button data-m="0">Precision</button><button data-m="1">Recall</button></div>
+<div id="b3" style="margin-top:1rem"></div>
+<p class="who">Test set, 1,500 rows. Support: OSF 15, PWF 13, HDF 18, TWF 8, RNF 2.</p>
+</div>
+<div>
+<div class="g3"><div class="k"><b>0.7184</b><span>4-mode PR-AUC</span></div><div class="k"><b>0.5758</b><span>macro PR-AUC</span></div><div class="k"><b>100%</b><span>HDF precision</span></div></div>
+<div class="p" style="margin-top:1.2rem"><b>Random failures are a coin flip.</b> RNF is 0.1% sensor-independent noise, so a PR-AUC near 0.005 shows the model learns physics, not noise.</div>
+</div></div></div></section>
+
+<section class="s"><div class="in">
+<h2>Six views, one decoupled inference engine</h2>
+<div class="g">
+<div>
+<div class="p"><b>Clean split.</b> The Streamlit UI lives in app/, the PyTorch inference in src/.</div>
+<div class="p"><b>Safe reloading.</b> Weights load with weights_only=True and cached resources. Nothing is refit.</div>
+<div class="p"><b>What you can do.</b> Predict with presets, see ranked mechanism bars, run what-if analysis, score batch CSVs, and track history in SQLite.</div>
+<p class="who">Run it with: streamlit run app/streamlit_app.py</p>
+</div>
+<div>
+<table><tr><th>Unseen scenario</th><th>Fail prob.</th><th>Result</th></tr>
+<tr><td>Normal healthy</td><td>0.0001</td><td>Healthy</td></tr>
+<tr><td>Overheating</td><td>0.9889</td><td>HDF 0.99</td></tr>
+<tr><td>Power surge</td><td>0.9842</td><td>PWF 1.00</td></tr>
+<tr><td>Overstrain</td><td>0.9820</td><td>OSF 0.99</td></tr></table>
+<p class="who" style="margin-top:.6rem">4 of 4 correct after reload. The headless smoke test ran with 0 exceptions across all 6 views.</p>
+</div></div></div></section>
+
+<section class="s"><div class="in">
+<h2>Limits we state, and where we go next</h2>
+<div class="g">
+<div>
+<div class="p"><b>Synthetic prototype.</b> Results show methodology, not a validated safety system.</div>
+<div class="p"><b>Stochastic tool wear.</b> TWF snaps in a 200 to 240 minute window: ROC-AUC 0.9445, but low exact-step precision without time history.</div>
+<div class="p"><b>Uncalibrated scores.</b> Outputs rank risk well but are not true probabilities.</div>
+</div>
+<div>
+<div class="p"><b>Sequences.</b> A 1D-CNN or LSTM over rolling telemetry windows for TWF degradation.</div>
+<div class="p"><b>Calibration.</b> Temperature or Platt scaling on validation.</div>
+<div class="p"><b>Explainability.</b> Permutation feature importance on the test set.</div>
+<div class="p"><b>Cost-aware thresholds.</b> Tie decisions to maintenance versus downtime cost, and export PDF machine reports.</div>
+</div></div></div></section>
+
+<section class="s"><div class="in">
+<h1 style="font-size:clamp(40px,7vw,104px)">Thank you</h1>
+<p class="lede">Live Streamlit demo and questions. Notebooks 01 to 07, saved PyTorch weights, the IEEE student paper and the Streamlit platform are ready.</p>
+<table style="max-width:560px"><tr><th>Team member</th><th>ID</th></tr>
+<tr><td>Yousef Khaled</td><td>230399</td></tr><tr><td>Ahmed Maher</td><td>230429</td></tr><tr><td>Yousef Rady</td><td>230400</td></tr><tr><td>Farah Ahmed</td><td>230238</td></tr><tr><td>Hajer Fathi</td><td>230423</td></tr></table>
+</div></section>
+
+<div class="nav"><button id="pv" aria-label="Previous slide">←</button><div class="pg"><i id="pb"></i></div><span class="who" id="ct"></span><div class="th" id="sk"><button data-k="furnace">Furnace</button><button data-k="coolant">Coolant</button><button data-k="forest">Forest</button></div><button id="nx" aria-label="Next slide">→</button></div>
+
+<script>
+var S=[].slice.call(document.querySelectorAll('.s')),cur=0,R=document.documentElement;
+function $(i){return document.getElementById(i)}
+function go(i){cur=Math.max(0,Math.min(S.length-1,i));S.forEach(function(s,j){s.classList.toggle('on',j===cur)});$('pb').style.width=((cur+1)/S.length*100)+'%';$('ct').textContent=(cur+1)+' / '+S.length;S[cur].scrollTop=0;try{history.replaceState(null,'','#s'+(cur+1))}catch(e){}
+ if(cur===5||cur===4||cur===6)setTimeout(bars,60);else clr()}
+function skin(k){R.setAttribute('data-skin',k);[].forEach.call($('sk').children,function(b){b.classList.toggle('a',b.dataset.k===k)});col()}
+var keys=['furnace','coolant','forest'];
+skin(window.matchMedia('(prefers-color-scheme: light)').matches?'forest':'furnace');
+$('sk').onclick=function(e){if(e.target.dataset.k)skin(e.target.dataset.k)};
+$('nx').onclick=function(){go(cur+1)};$('pv').onclick=function(){go(cur-1)};
+addEventListener('keydown',function(e){if(/INPUT/.test(e.target.tagName)&&/Arrow(Left|Right)/.test(e.key)&&e.target.type==='range')return;
+ if(['ArrowRight','ArrowDown',' ','PageDown'].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','ArrowUp','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+ else if(e.key==='t'||e.key==='T')skin(keys[(keys.indexOf(R.dataset.skin)+1)%3]);
+ else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():R.requestFullscreen&&R.requestFullscreen()}});
+var tx;addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70&&!/INPUT/.test(e.target.tagName))go(cur+(d<0?1:-1))});
+addEventListener('hashchange',function(){var n=parseInt(location.hash.slice(2),10);if(n&&n-1!==cur)go(n-1)});
+
+/* dots */
+var D=$('dots'),h='';for(var i=0;i<1000;i++)h+='<i></i>';D.innerHTML=h;
+var d=D.children,seed=7,lit=0;while(lit<34){seed=(seed*9301+49297)%233280;var n=Math.floor(seed/233280*1000);if(!d[n].classList.contains('f')){d[n].classList.add('f');lit++}}
+
+/* bars */
+function chart(id,rows,max,fmt){var el=$(id),h='';rows.forEach(function(r){h+='<div class="row'+(r[2]?'':' lo')+'"><span>'+r[0]+'</span><i data-w="'+(r[1]/max*100)+'"></i><u>'+fmt(r[1])+'</u></div>'});el.innerHTML=h;requestAnimationFrame(function(){[].forEach.call(el.querySelectorAll('i'),function(x){x.style.width=x.dataset.w+'%'})})}
+var f4=function(v){return v.toFixed(4)};
+var M=[['OSF',.824,.933,.875,.951],['PWF',.769,.769,.769,.883],['HDF',1,.556,.714,.863],['TWF',.059,.125,.08,.177],['RNF',0,0,0,.005]],mi=3;
+function bars(){chart('b1',[['A: MLP, 8 features',.6330,0],['B: MLP, 12 features',.7306,1],['C: ResNet, 12 features',.7248,0]],1,f4);
+ chart('b2',[['From scratch',.5970,0],['Frozen backbone',.5102,0],['Fine-tuned',.6477,1]],1,f4);drawM()}
+function drawM(){chart('b3',M.map(function(r){return[r[0],r[mi+1],r[0]!=='TWF'&&r[0]!=='RNF']}),1,function(v){return v.toFixed(3)})}
+function clr(){}
+$('mt').onclick=function(e){if(e.target.dataset.m){mi=+e.target.dataset.m;[].forEach.call($('mt').children,function(b){b.classList.toggle('a',b===e.target)});drawM()}};
+
+/* simulator */
+var tier=12000,ids=['ta','tp','rp','tq','tw'];
+$('tier').onclick=function(e){if(e.target.dataset.t){tier=+e.target.dataset.t;[].forEach.call($('tier').children,function(b){b.classList.toggle('a',b===e.target)});sim()}};
+ids.forEach(function(i){$(i).oninput=sim});
+function sim(){var v=ids.map(function(i){var x=$(i);x.nextElementSibling.textContent=(+x.value).toFixed(i==='rp'||i==='tw'?0:1);return+x.value});
+ var dT=v[1]-v[0],P=v[3]*v[2]*2*Math.PI/60,OS=v[4]*v[3],hit=[];
+ var a=dT<=8.6&&v[2]<1380,b=P<3500||P>9000,c=OS>tier;
+ if(a)hit.push('HDF heat dissipation');if(b)hit.push('PWF power');if(c)hit.push('OSF overstrain');
+ var r=[['r1',dT.toFixed(1)+' K',a],['r2',Math.round(P).toLocaleString()+' W',b],['r3',Math.round(OS).toLocaleString(),c]];
+ r.forEach(function(x){var e=$(x[0]);e.querySelector('b').textContent=x[1];e.classList.toggle('x',x[2])});
+ $('vd').textContent=hit.length?'Failure risk: '+hit.join(' + '):'Within every safe boundary';
+ $('vd').style.color=hit.length?'var(--acc)':'var(--ok)';
+ $('vn').textContent=(v[4]>=200?'Tool wear is in the 200 to 240 minute window where TWF can snap at random. ':'')+'Overstrain ratio '+(OS/tier).toFixed(2)+' of the tier limit '+tier.toLocaleString()+'.'}
+sim();
+
+/* ember field */
+var cv=$('fx'),cx=cv.getContext('2d'),P=[],mx=.5,my=.5,cc=['#ff6a2b','#ffb347'];
+function col(){var s=getComputedStyle(R);cc=[s.getPropertyValue('--acc').trim(),s.getPropertyValue('--acc2').trim()]}
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+addEventListener('pointermove',function(e){mx=e.clientX/innerWidth;my=e.clientY/innerHeight});
+for(var i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),z:Math.random()*1+.3,r:Math.random()*2+.6});
+col();
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);P.forEach(function(p,i){p.y-=.0006*p.z;p.x+=(mx-.5)*.0004*p.z+Math.sin(p.y*9+i)*.0003;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+ cx.globalAlpha=.25+.5*p.z/1.3;cx.fillStyle=cc[i%2];cx.beginPath();cx.arc(p.x*cv.width,p.y*cv.height,p.r*p.z,0,6.3);cx.fill()});requestAnimationFrame(loop)})();
+go((parseInt(location.hash.slice(2),10)||1)-1);
+</script>
+</body>
+</html>
