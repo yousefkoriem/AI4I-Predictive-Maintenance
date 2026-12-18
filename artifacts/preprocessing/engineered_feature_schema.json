@@ -1,0 +1,32 @@
+{
+  "all_features": [
+    "Type_M",
+    "Type_L",
+    "Type_H",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Temp_Diff [K]",
+    "Power [W]",
+    "Overstrain [min*Nm]",
+    "Overstrain_Ratio"
+  ],
+  "continuous_features": [
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]",
+    "Temp_Diff [K]",
+    "Power [W]",
+    "Overstrain [min*Nm]",
+    "Overstrain_Ratio"
+  ],
+  "onehot_features": [
+    "Type_M",
+    "Type_L",
+    "Type_H"
+  ]
+}
