@@ -1,0 +1,19 @@
+{
+  "architecture": "TabularMLP",
+  "in_dim": 12,
+  "hidden_dims": [
+    64,
+    32
+  ],
+  "dropout": 0.2,
+  "out_dim": 1,
+  "best_threshold": 0.8,
+  "val_metrics_tuned": {
+    "Accuracy": 0.9827,
+    "Precision": 0.7451,
+    "Recall": 0.7451,
+    "F1": 0.7451,
+    "PR-AUC": 0.7306,
+    "ROC-AUC": 0.9786
+  }
+}
