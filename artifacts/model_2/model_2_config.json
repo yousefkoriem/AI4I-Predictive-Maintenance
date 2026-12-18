@@ -1,0 +1,31 @@
+{
+  "architecture": "TabularMLP",
+  "transfer_learning": "Fine-Tuned from Model 1 backbone",
+  "in_dim": 12,
+  "hidden_dims": [
+    64,
+    32
+  ],
+  "dropout": 0.2,
+  "out_dim": 5,
+  "failure_modes": [
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "best_thresholds": {
+    "TWF": 0.58,
+    "HDF": 0.88,
+    "PWF": 0.82,
+    "OSF": 0.82,
+    "RNF": 0.1
+  },
+  "val_metrics_tuned": {
+    "Micro F1": 0.3451,
+    "Macro F1 (5 modes)": 0.5276,
+    "Macro PR-AUC (5 modes)": 0.5216,
+    "4-Mode PR-AUC (excl. RNF)": 0.6477
+  }
+}
