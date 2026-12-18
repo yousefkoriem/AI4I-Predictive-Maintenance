@@ -1,0 +1,64 @@
+{
+  "model_1_binary_test": {
+    "Threshold": 0.8,
+    "Accuracy": 0.9787,
+    "Precision": 0.6667,
+    "Recall": 0.7451,
+    "F1": 0.7037,
+    "PR-AUC": 0.7978,
+    "ROC-AUC": 0.9801
+  },
+  "model_2_overall_test": {
+    "Macro F1 (5 modes)": 0.4877,
+    "Micro F1 (5 modes)": 0.3241,
+    "Macro PR-AUC (5 modes)": 0.5758,
+    "4-Mode PR-AUC (excl RNF)": 0.7184
+  },
+  "model_2_per_mode_test": {
+    "TWF": {
+      "Support": 8,
+      "Threshold": 0.58,
+      "Precision": 0.0588,
+      "Recall": 0.125,
+      "F1": 0.08,
+      "PR-AUC": 0.1771,
+      "ROC-AUC": 0.9445
+    },
+    "HDF": {
+      "Support": 18,
+      "Threshold": 0.88,
+      "Precision": 1.0,
+      "Recall": 0.5556,
+      "F1": 0.7143,
+      "PR-AUC": 0.8632,
+      "ROC-AUC": 0.9972
+    },
+    "PWF": {
+      "Support": 13,
+      "Threshold": 0.82,
+      "Precision": 0.7692,
+      "Recall": 0.7692,
+      "F1": 0.7692,
+      "PR-AUC": 0.8829,
+      "ROC-AUC": 0.999
+    },
+    "OSF": {
+      "Support": 15,
+      "Threshold": 0.82,
+      "Precision": 0.8235,
+      "Recall": 0.9333,
+      "F1": 0.875,
+      "PR-AUC": 0.9506,
+      "ROC-AUC": 0.9986
+    },
+    "RNF": {
+      "Support": 2,
+      "Threshold": 0.1,
+      "Precision": 0.0,
+      "Recall": 0.0,
+      "F1": 0.0,
+      "PR-AUC": 0.005,
+      "ROC-AUC": 0.7046
+    }
+  }
+}
