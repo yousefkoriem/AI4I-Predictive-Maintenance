@@ -6,7 +6,7 @@
 <style>
   @page {
     size: letter;
-    margin: 0.60in 0.58in 0.62in 0.58in;
+    margin: 0.56in 0.55in 0.58in 0.55in;
   }
 
   * {
@@ -15,17 +15,23 @@
 
   body {
     font-family: "Times New Roman", Times, Georgia, serif;
-    font-size: 9pt;
-    line-height: 1.19;
+    font-size: 8.85pt;
+    line-height: 1.17;
     color: #111111;
     margin: 0;
     padding: 0;
   }
 
-  /* IEEE Top Header Block (full width) */
+  a {
+    color: #1a4b84;
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  /* Header Block */
   .ieee-header {
     text-align: center;
-    margin-bottom: 14pt;
+    margin-bottom: 12pt;
   }
 
   .ieee-banner {
@@ -42,7 +48,7 @@
     font-size: 20pt;
     font-weight: normal;
     line-height: 1.18;
-    margin: 0 0 11pt 0;
+    margin: 0 0 10pt 0;
     color: #000000;
   }
 
@@ -51,23 +57,23 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 8pt 20pt;
-    margin: 0 auto 6pt auto;
-    max-width: 6.8in;
+    margin: 0 auto 5pt auto;
+    max-width: 6.9in;
   }
 
   .author-block {
     text-align: center;
-    min-width: 1.4in;
+    min-width: 1.35in;
   }
 
   .author-name {
-    font-size: 10.5pt;
+    font-size: 10.2pt;
     font-weight: normal;
     margin: 0;
   }
 
   .author-id {
-    font-size: 8.8pt;
+    font-size: 8.6pt;
     font-style: italic;
     color: #333333;
     margin: 1pt 0 0 0;
@@ -77,7 +83,16 @@
     font-size: 9pt;
     font-style: italic;
     color: #333333;
-    margin-top: 6pt;
+    margin-top: 5pt;
+  }
+
+  /* Full-width span figure inside two-column layout */
+  .full-width-fig {
+    column-span: all;
+    margin: 8pt 0 10pt 0;
+    text-align: center;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 
   /* Two-Column Body */
@@ -89,51 +104,45 @@
   }
 
   .abstract {
-    font-size: 9pt;
-    line-height: 1.22;
-    margin: 0 0 7pt 0;
-    font-weight: normal;
+    font-size: 8.9pt;
+    line-height: 1.2;
+    margin: 0 0 6pt 0;
   }
 
-  .abstract-label {
+  .abstract-label, .keywords-label {
     font-weight: bold;
     font-style: italic;
   }
 
   .keywords {
-    font-size: 8.8pt;
-    line-height: 1.22;
-    margin: 0 0 10pt 0;
-  }
-
-  .keywords-label {
-    font-weight: bold;
-    font-style: italic;
+    font-size: 8.7pt;
+    line-height: 1.2;
+    margin: 0 0 9pt 0;
   }
 
   h2 {
-    font-size: 10pt;
+    font-size: 9.8pt;
     font-weight: normal;
     text-transform: uppercase;
     text-align: center;
     letter-spacing: 0.4pt;
-    margin: 11pt 0 5pt 0;
+    margin: 10pt 0 5pt 0;
     break-after: avoid;
     page-break-after: avoid;
   }
 
   h3 {
-    font-size: 9.5pt;
+    font-size: 9.2pt;
     font-weight: normal;
     font-style: italic;
     text-align: left;
-    margin: 8pt 0 3pt 0;
+    margin: 7pt 0 3pt 0;
     break-after: avoid;
     page-break-after: avoid;
   }
 
   p {
-    margin: 0 0 5.5pt 0;
+    margin: 0 0 5pt 0;
     text-indent: 12pt;
   }
 
@@ -143,7 +152,7 @@
 
   ul {
     margin: 3pt 0 6pt 0;
-    padding-left: 15pt;
+    padding-left: 14pt;
   }
 
   li {
@@ -155,9 +164,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 5pt 0 6pt 0;
+    margin: 4.5pt 0 5.5pt 0;
     font-style: italic;
-    font-size: 9pt;
+    font-size: 8.7pt;
     break-inside: avoid;
   }
 
@@ -168,24 +177,25 @@
 
   .eq-num {
     font-style: normal;
-    font-size: 9pt;
+    font-size: 8.6pt;
     margin-left: 6pt;
+    white-space: nowrap;
   }
 
   /* IEEE Tables */
   .table-wrap {
-    margin: 7pt 0 9pt 0;
+    margin: 6pt 0 8pt 0;
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
   .table-caption {
     text-align: center;
-    font-size: 8.3pt;
+    font-size: 8.1pt;
     text-transform: uppercase;
     letter-spacing: 0.3pt;
-    margin-bottom: 3.5pt;
-    line-height: 1.2;
+    margin-bottom: 3pt;
+    line-height: 1.18;
   }
 
   .table-caption span {
@@ -196,8 +206,8 @@
   table.ieee-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 8pt;
-    line-height: 1.18;
+    font-size: 7.8pt;
+    line-height: 1.16;
     border-top: 1.2pt solid #000000;
     border-bottom: 1.2pt solid #000000;
   }
@@ -205,13 +215,13 @@
   table.ieee-table th {
     font-weight: bold;
     text-align: center;
-    padding: 3pt 2.5pt;
+    padding: 2.8pt 2.2pt;
     border-bottom: 0.75pt solid #000000;
-    background: #f7f7f7;
+    background: #f5f5f5;
   }
 
   table.ieee-table td {
-    padding: 2.5pt 2.5pt;
+    padding: 2.3pt 2.2pt;
     text-align: center;
     border-bottom: 0.35pt solid #dddddd;
   }
@@ -227,7 +237,7 @@
 
   /* Figures */
   .figure-wrap {
-    margin: 5pt 0 7pt 0;
+    margin: 4.5pt 0 6.5pt 0;
     text-align: center;
     break-inside: avoid;
     page-break-inside: avoid;
@@ -235,7 +245,7 @@
 
   .figure-wrap img {
     max-width: 100%;
-    max-height: 1.92in;
+    max-height: 1.78in;
     width: auto;
     height: auto;
     border: 0.4pt solid #cccccc;
@@ -243,48 +253,41 @@
     background: #ffffff;
   }
 
+  .svg-frame {
+    border: 0.5pt solid #b8b8b8;
+    background: #ffffff;
+    padding: 4pt;
+    display: inline-block;
+    width: 100%;
+  }
+
   .figure-caption {
-    font-size: 8.2pt;
-    line-height: 1.2;
+    font-size: 8pt;
+    line-height: 1.18;
     text-align: justify;
     margin-top: 3pt;
     color: #222222;
   }
 
-  /* Architecture Box */
-  .arch-box {
-    border: 0.75pt solid #333333;
-    background: #fafafa;
-    padding: 4.5pt 5.5pt;
-    margin: 5pt 0 7pt 0;
-    font-family: "Courier New", Courier, monospace;
-    font-size: 7.2pt;
-    line-height: 1.26;
-    white-space: pre-wrap;
-    word-break: break-word;
-    text-align: left;
-    break-inside: avoid;
-  }
-
   /* References */
   .references {
-    font-size: 8pt;
-    line-height: 1.18;
+    font-size: 7.4pt;
+    line-height: 1.15;
     list-style: none;
     padding-left: 0;
-    margin: 4pt 0 0 0;
+    margin: 3pt 0 0 0;
   }
 
   .references li {
-    margin-bottom: 3pt;
+    margin-bottom: 2.5pt;
     padding-left: 16pt;
     text-indent: -16pt;
-    text-align: justify;
+    text-align: left;
   }
 
   code {
     font-family: "Courier New", Courier, monospace;
-    font-size: 8.4pt;
+    font-size: 8.2pt;
   }
 </style>
 </head>
@@ -322,40 +325,121 @@
 <div class="two-col">
 
   <p class="abstract no-indent">
-    <span class="abstract-label">Abstract&mdash;</span>Unplanned equipment downtime in industrial milling operations leads to high maintenance costs and production losses. This paper presents an end-to-end PyTorch deep learning framework for predictive maintenance evaluated on the UCI AI4I 2020 Predictive Maintenance dataset (10,000 samples, 3.39% failure rate). We design a leakage-free preprocessing pipeline paired with four physics-derived features capturing thermal dissipation, mechanical power, and tier-normalized overstrain. Using a modular <code>TabularMLP</code> architecture, we train <b>Model 1</b> for binary machine failure detection and apply transfer learning to train <b>Model 2</b> for multi-label diagnosis across five failure mechanisms (TWF, HDF, PWF, OSF, and RNF). On the strictly held-out test set (<i>n</i>&nbsp;=&nbsp;1,500), Model 1 achieves 97.87% accuracy, 0.7037 F1-score, 0.7978 PR-AUC, and 0.9801 ROC-AUC. Fine-tuning Model 1's pretrained backbone improves Model 2's 4-mode PR-AUC (excluding sensor-independent random failures) from 0.5970 to 0.6477 on validation and reaches 0.7184 on the held-out test set, with strong per-mode performance on OSF (F1&nbsp;=&nbsp;0.8750, PR-AUC&nbsp;=&nbsp;0.9506), PWF (F1&nbsp;=&nbsp;0.7692, PR-AUC&nbsp;=&nbsp;0.8829), and HDF (F1&nbsp;=&nbsp;0.7143, PR-AUC&nbsp;=&nbsp;0.8632). Finally, we deploy both reloaded models inside a multi-page Streamlit platform supporting live diagnosis, interactive what-if scenario analysis, batch CSV scoring, and local SQLite prediction tracking.
+    <span class="abstract-label">Abstract&mdash;</span>Unplanned equipment breakdowns in Industrial Internet of Things (IIoT) manufacturing environments cause costly downtime and quality degradation. This paper presents a leakage-free, two-stage PyTorch deep learning framework for predictive maintenance evaluated on the UCI AI4I 2020 Predictive Maintenance dataset (10,000 samples, 3.39% failure rate). Grounded in exploratory statistical and physical boundary analysis, we engineer four domain-specific features capturing thermal dissipation, mechanical power, and product-tier-normalized overstrain. We design a modular <code>TabularMLP</code> architecture partitioned into a shared feature extractor (<code>backbone</code>) and task-specific linear <code>head</code>: <b>Model 1</b> performs binary machine failure detection under severe class imbalance (28.5:1), while <b>Model 2</b> applies parameter transfer learning&mdash;initializing from and fine-tuning Model 1's backbone&mdash;for multi-label diagnosis across five failure mechanisms (TWF, HDF, PWF, OSF, and RNF). On the strictly held-out test set (<i>n</i>&nbsp;=&nbsp;1,500), physics feature engineering lifts Model 1 validation PR-AUC by +0.0976 and generalizes to 97.87% accuracy, 0.7037 F1-score, 0.7978 PR-AUC, and 0.9801 ROC-AUC. End-to-end backbone fine-tuning elevates Model 2's 4-mode PR-AUC (excluding sensor-independent random failures) from 0.5970 to 0.6477 on validation and 0.7184 on test, achieving strong diagnosis on OSF (F1&nbsp;=&nbsp;0.8750, PR-AUC&nbsp;=&nbsp;0.9506), PWF (F1&nbsp;=&nbsp;0.7692, PR-AUC&nbsp;=&nbsp;0.8829), and HDF (F1&nbsp;=&nbsp;0.7143, PR-AUC&nbsp;=&nbsp;0.8632). Finally, we deploy both reloaded models inside a decoupled multi-page Streamlit platform supporting live diagnosis, what-if scenario testing, batch CSV scoring, and SQLite history tracking.
   </p>
 
   <p class="keywords no-indent">
-    <span class="keywords-label">Index Terms&mdash;</span>Predictive Maintenance, PyTorch, Transfer Learning, Multi-Label Classification, Physics-Informed Feature Engineering, Imbalanced Learning, AI4I 2020, Streamlit.
+    <span class="keywords-label">Index Terms&mdash;</span>Predictive Maintenance, Industrial IoT, PyTorch, Transfer Learning, Multi-Label Classification, Physics-Informed Feature Engineering, Imbalanced Learning, AI4I 2020.
   </p>
 
   <h2>I. Introduction</h2>
   <p class="no-indent">
-    Predictive maintenance (PdM) replaces reactive repairs and fixed-interval servicing with data-driven monitoring of machine telemetry [1]. In modern manufacturing, accurately predicting whether an asset is approaching failure&mdash;and diagnosing the underlying physical failure mechanism&mdash;enables targeted intervention before catastrophic breakdown.
+    Predictive maintenance (PdM) leverages continuous sensor telemetry and machine learning to anticipate equipment failures before breakdown, replacing costly reactive repairs and conservative preventive schedules [1], [2]. As Industry 4.0 factories deploy dense Industrial Internet of Things (IIoT) sensor networks across edge and cloud infrastructure [3], effective PdM systems must answer two operational questions in real time: (1) <i>is a machine likely to fail?</i> and (2) <i>which physical failure mechanism(s) are driving the risk?</i>
   </p>
   <p>
-    Building reliable deep learning models for industrial PdM poses three core challenges: (1) <i>severe class imbalance</i>, where healthy operating cycles outnumber failures by nearly 30:1; (2) <i>nonlinear physical interactions</i> between sensor variables (such as torque, rotational speed, and temperature gradients) that raw linear features obscure; and (3) <i>data scarcity per individual failure mode</i>, where specific root causes appear in fewer than 1% of observations.
+    Developing reliable neural models for tabular industrial telemetry faces three intertwined obstacles: (1) <i>extreme class imbalance</i>, where healthy cycles outnumber failures by roughly 30:1 and naive accuracy obscures minority-class performance [7]; (2) <i>nonlinear physical couplings</i> across sensors (e.g., power as the product of torque and angular velocity) that standard shallow layers struggle to isolate from small datasets; and (3) <i>severe label scarcity</i> per failure mechanism, where individual fault modes occur in fewer than 1% of observations.
   </p>
   <p>
-    To address these challenges, we develop a two-stage PyTorch deep learning system on the UCI AI4I 2020 Predictive Maintenance dataset [2]. First, we derive domain-grounded physics features from exploratory data analysis (EDA) and compare multiple neural architectures on binary failure detection (Model 1). Second, we leverage transfer learning by transferring and fine-tuning Model 1's learned feature extractor for multi-label failure mechanism diagnosis (Model 2). Third, we package the reloaded preprocessing artifacts and PyTorch weights into an interactive Streamlit web platform for real-time evaluation, batch scoring, and what-if analysis.
+    To overcome these obstacles, this work contributes a complete, reproducible deep learning pipeline on the UCI AI4I 2020 benchmark [4]: (i) statistical and physical EDA paired with strict train-only preprocessing to eliminate data leakage [5]; (ii) four physics-derived features expanding raw telemetry from 8 to 12 dimensions; (iii) a controlled PyTorch comparison between compact MLPs and tabular residual networks [8] for binary failure prediction (Model 1); (iv) a three-way transfer learning study (scratch vs. frozen vs. fine-tuned backbone) [6] for multi-label mechanism diagnosis (Model 2); and (v) an end-to-end Streamlit web platform serving reloaded weights without retraining.
   </p>
 
-  <h2>II. Dataset and Physics Feature Engineering</h2>
-
-  <h3>A. Dataset Characteristics and Leakage-Free Splitting</h3>
+  <h2>II. Related Work</h2>
   <p class="no-indent">
-    The AI4I 2020 dataset [2] contains 10,000 synthetic milling observations with zero missing values and zero duplicate records. Each sample includes a product quality tier (<code>Type</code> &isin; {L, M, H}) and five continuous sensor measurements: Air temperature [K], Process temperature [K], Rotational speed [rpm], Torque [Nm], and Tool wear [min]. The binary target <code>Machine failure</code> is positive in 339 rows (3.39%, a 28.5:1 imbalance). Five binary mechanism flags indicate Tool Wear Failure (TWF), Heat Dissipation Failure (HDF), Power Failure (PWF), Overstrain Failure (OSF), and Random Failure (RNF).
+    Data-driven PdM has matured rapidly across IEEE Systems, Computer, Computational Intelligence, and Communications venues. Zhang <i>et al.</i> [1] survey industrial PdM pipelines from sensor acquisition through anomaly detection and remaining useful life (RUL) estimation, highlighting rare-fault scarcity and noisy environments as primary deployment bottlenecks. Gama <i>et al.</i> [2] frame data-driven PdM as an end-to-end intelligent lifecycle requiring interpretable diagnostics alongside predictive accuracy, while Chen <i>et al.</i> [3] demonstrate how IIoT edge-cloud architectures stream manufacturing telemetry for low-latency monitoring and fault analytics.
   </p>
   <p>
-    Exploratory analysis revealed two critical dataset properties: (1) IQR outliers in rotational speed (4.18%) and torque (0.69%) exhibit a 16% failure rate versus 3% baseline, so outliers must be retained rather than clipped; and (2) Mann-Whitney U tests confirmed statistically significant separation (<i>p</i>&nbsp;&lt;&nbsp;0.05) across all sensors, while a Chi-Square test confirmed product quality dependence (&chi;<sup>2</sup>&nbsp;=&nbsp;13.75, <i>p</i>&nbsp;=&nbsp;1.03&times;10<sup>&minus;3</sup>; failure rates L: 3.92%, M: 2.77%, H: 2.09%).
+    Because proprietary industrial failure logs are rarely public, Matzka [4] introduced the AI4I 2020 dataset modeling realistic milling failure physics alongside explainability benchmarks. On severely imbalanced datasets, Santos <i>et al.</i> [5] warn in <i>IEEE Computational Intelligence Magazine</i> that applying preprocessing or resampling prior to train/validation/test partitioning induces severe data leakage and overoptimistic evaluation. Furthermore, Saito and Rehmsmeier [7] prove that Precision-Recall (PR) curves and PR-AUC are substantially more informative than ROC curves under skewed class priors because ROC false-positive rates are diluted by abundant true negatives.
   </p>
   <p>
-    Identifiers (<code>UDI</code>, <code>Product ID</code>) were dropped to prevent memorization. The dataset was partitioned via stratified sampling into Train (7,000), Validation (1,500), and Held-Out Test (1,500) splits preserving the 3.4% failure prevalence. One-hot encoding (<code>Type</code>) and <code>StandardScaler</code> normalization were fit strictly on the training split and serialized as <code>.joblib</code> artifacts to guarantee zero data leakage.
+    For tabular neural modeling, Gorishniy <i>et al.</i> [8] establish that well-regularized MLPs and ResNet-like tabular architectures with decoupled weight decay (AdamW [9]) provide strong deep learning baselines when paired with proper feature scaling. Finally, Pan and Yang [6] formalize inductive parameter transfer learning, showing that transferring low-level representations from a higher-support source task (binary failure detection) can improve generalization on data-scarce target tasks (fine-grained multi-label fault diagnosis). Our work unifies these principles into a single verified PyTorch system.
   </p>
 
-  <h3>B. Physics-Driven Feature Engineering</h3>
+  <!-- Full-width Pipeline SVG Illustration -->
+  <div class="full-width-fig">
+    <div class="svg-frame">
+      <svg viewBox="0 0 920 155" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2F6B4F"/>
+          </marker>
+        </defs>
+        <!-- Stage 1 -->
+        <rect x="8" y="20" width="128" height="92" rx="6" fill="#F5F0E1" stroke="#2F6B4F" stroke-width="1.3"/>
+        <text x="72" y="40" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2F6B4F">1. Raw Telemetry</text>
+        <text x="72" y="57" text-anchor="middle" font-size="9.5" fill="#222">UCI AI4I 2020 (10k)</text>
+        <text x="72" y="71" text-anchor="middle" font-size="9.2" fill="#333">Type (L/M/H) + 5 Sensors</text>
+        <text x="72" y="85" text-anchor="middle" font-size="9.2" fill="#333">Drop UDI, Product ID</text>
+        <text x="72" y="99" text-anchor="middle" font-size="9.2" fill="#A8453A">3.39% Failures (28.5:1)</text>
+
+        <line x1="136" y1="66" x2="156" y2="66" stroke="#2F6B4F" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- Stage 2 -->
+        <rect x="158" y="20" width="144" height="92" rx="6" fill="#F5F0E1" stroke="#2F6B4F" stroke-width="1.3"/>
+        <text x="230" y="40" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2F6B4F">2. Leakage-Free Prep</text>
+        <text x="230" y="57" text-anchor="middle" font-size="9.5" fill="#222">Stratified 70 / 15 / 15</text>
+        <text x="230" y="71" text-anchor="middle" font-size="9.2" fill="#333">Train-Only OneHotEnc</text>
+        <text x="230" y="85" text-anchor="middle" font-size="9.2" fill="#333">+4 Physics Features (12)</text>
+        <text x="230" y="99" text-anchor="middle" font-size="9.2" fill="#333">Train-Only StandardScaler</text>
+
+        <line x1="302" y1="66" x2="322" y2="66" stroke="#2F6B4F" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- Stage 3 -->
+        <rect x="324" y="14" width="154" height="104" rx="6" fill="#E8F1EC" stroke="#2F6B4F" stroke-width="1.6"/>
+        <text x="401" y="34" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2F6B4F">3. Model 1 (Binary)</text>
+        <text x="401" y="50" text-anchor="middle" font-size="9.5" fill="#222">PyTorch TabularMLP</text>
+        <text x="401" y="64" text-anchor="middle" font-size="9.2" fill="#333">Backbone: 12 → 64 → 32</text>
+        <text x="401" y="78" text-anchor="middle" font-size="9.2" fill="#333">Head: 32 → 1 (PW=10.0)</text>
+        <text x="401" y="92" text-anchor="middle" font-size="9.2" fill="#333">Val Threshold: t = 0.80</text>
+        <text x="401" y="106" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#2F6B4F">Test PR-AUC: 0.7978</text>
+
+        <!-- Transfer arrow -->
+        <line x1="478" y1="66" x2="516" y2="66" stroke="#2F6B4F" stroke-width="1.7" stroke-dasharray="4,2" marker-end="url(#arrow)"/>
+        <text x="497" y="54" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#2F6B4F">Transfer</text>
+        <text x="497" y="81" text-anchor="middle" font-size="8.2" fill="#444">Backbone</text>
+
+        <!-- Stage 4 -->
+        <rect x="518" y="14" width="166" height="104" rx="6" fill="#E8F1EC" stroke="#2F6B4F" stroke-width="1.6"/>
+        <text x="601" y="34" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#2F6B4F">4. Model 2 (Multi-Label)</text>
+        <text x="601" y="50" text-anchor="middle" font-size="9.5" fill="#222">Fine-Tuned TabularMLP</text>
+        <text x="601" y="64" text-anchor="middle" font-size="9.2" fill="#333">5-Mode Head: TWF..RNF</text>
+        <text x="601" y="78" text-anchor="middle" font-size="9.2" fill="#333">Per-Mode √(neg/pos) Loss</text>
+        <text x="601" y="92" text-anchor="middle" font-size="9.2" fill="#333">Per-Mode Val Thresholds</text>
+        <text x="601" y="106" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#2F6B4F">4-Mode PR-AUC: 0.7184</text>
+
+        <line x1="684" y1="66" x2="704" y2="66" stroke="#2F6B4F" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- Stage 5 -->
+        <rect x="706" y="20" width="206" height="92" rx="6" fill="#2F6B4F" stroke="#1E4A36" stroke-width="1.3"/>
+        <text x="809" y="40" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#FFFFFF">5. Deployment &amp; Artifacts</text>
+        <text x="809" y="57" text-anchor="middle" font-size="9.5" fill="#F5F0E1">Reload .pth + .joblib (No Retrain)</text>
+        <text x="809" y="71" text-anchor="middle" font-size="9.2" fill="#E8DFC8">Modular Streamlit App (6 Views)</text>
+        <text x="809" y="85" text-anchor="middle" font-size="9.2" fill="#E8DFC8">Live Diagnosis + What-If + Batch CSV</text>
+        <text x="809" y="99" text-anchor="middle" font-size="9.2" fill="#E8DFC8">Local SQLite Prediction History</text>
+
+        <!-- Bottom note bar -->
+        <rect x="8" y="126" width="904" height="22" rx="4" fill="#FAFAFA" stroke="#CCCCCC" stroke-width="0.8"/>
+        <text x="460" y="140.5" text-anchor="middle" font-size="9.2" fill="#333">Strict Leakage Discipline: Held-Out Test Set (n = 1,500) is never touched during scaling, architecture selection, transfer tuning, or threshold optimization.</text>
+      </svg>
+    </div>
+    <div class="figure-caption"><b>Fig. 1.</b> End-to-end predictive maintenance and transfer learning workflow: raw UCI AI4I 2020 telemetry passes through leakage-free train-only preprocessing and physics feature engineering into Model 1 (binary failure), whose pretrained backbone is transferred and fine-tuned for Model 2 (5-mode diagnosis), then serialized for live Streamlit deployment.</div>
+  </div>
+
+  <h2>III. Dataset, EDA, and Physics Feature Engineering</h2>
+
+  <h3>A. Dataset Characteristics and Statistical Findings</h3>
   <p class="no-indent">
-    EDA uncovered sharp physical boundaries governing HDF, PWF, and OSF. We explicitly encoded four domain features expanding the input representation from 8 to 12 features:
+    The UCI AI4I 2020 dataset [4] comprises 10,000 synthetic milling observations with zero missing values and zero duplicates. Each record specifies a product quality tier (<code>Type</code> &isin; {L, M, H}) and five continuous sensors: Air temperature [K], Process temperature [K], Rotational speed [rpm], Torque [Nm], and Tool wear [min]. Binary <code>Machine failure</code> occurs in 339 rows (3.39%, 28.5:1 imbalance), accompanied by five multi-label failure indicators: Tool Wear Failure (TWF), Heat Dissipation Failure (HDF), Power Failure (PWF), Overstrain Failure (OSF), and Random Failure (RNF).
+  </p>
+  <p>
+    Exploratory data analysis established three key modeling decisions: (1) <i>Outlier retention:</i> IQR outliers in rotational speed (4.18%) and torque (0.69%) exhibit a 16% failure rate versus 3% baseline, proving extreme values encode genuine fault physics and must not be clipped; (2) <i>Non-parametric significance:</i> two-sided Mann-Whitney U tests confirmed statistically significant distributional shifts (<i>p</i>&nbsp;&lt;&nbsp;0.05) across all continuous sensors, while a Chi-Square test confirmed tier dependence (&chi;<sup>2</sup>&nbsp;=&nbsp;13.75, <i>p</i>&nbsp;=&nbsp;1.03&times;10<sup>&minus;3</sup>; failure rates L: 3.92%, M: 2.77%, H: 2.09%); and (3) <i>Multi-label co-occurrence:</i> 24 observations exhibit simultaneous failures (notably PWF+OSF = 12 and HDF+OSF = 6), necessitating independent sigmoid outputs rather than mutually exclusive softmax classification.
+  </p>
+
+  <h3>B. Leakage-Free Split and Physics Feature Engineering</h3>
+  <p class="no-indent">
+    Identifiers (<code>UDI</code>, <code>Product ID</code>) were dropped to prevent lookup memorization. Following Santos <i>et al.</i> [5], we performed a stratified 70% / 15% / 15% partition into Train (7,000), Validation (1,500), and Test (1,500) splits preserving the 3.4% positive prevalence. One-hot encoding of <code>Type</code> and <code>StandardScaler</code> normalization [11] were fit strictly on Train and persisted as <code>.joblib</code> artifacts.
+  </p>
+  <p>
+    Visualizing sensor subspaces during EDA revealed crisp deterministic thresholds governing HDF, PWF, and OSF (Fig.&nbsp;2). We explicitly encoded four physics features expanding the input vector from 8 to 12 dimensions:
   </p>
   <div class="equation">
     <div class="eq-body">&Delta;T = T<sub>process</sub> &minus; T<sub>air</sub>&nbsp;&nbsp;[K]</div>
@@ -374,38 +458,110 @@
     <div class="eq-num">(4)</div>
   </div>
   <p class="no-indent">
-    Here &Delta;T isolates the HDF thermal boundary (&le;8.6&nbsp;K), P captures the PWF operating envelope ([3500, 9000]&nbsp;W), and OS<sub>ratio</sub> normalizes mechanical overstrain against product-tier limits (L&nbsp;=&nbsp;11,000, M&nbsp;=&nbsp;12,000, H&nbsp;=&nbsp;13,000).
+    Equation (1) isolates the HDF thermal dissipation boundary (&Delta;T&nbsp;&le;&nbsp;8.6&nbsp;K at RPM&nbsp;&lt;&nbsp;1,380), (2) captures the PWF operating envelope ([3,500,&nbsp;9,000]&nbsp;W), and (3)&ndash;(4) normalize mechanical overstrain against product-tier limits (L&nbsp;=&nbsp;11,000, M&nbsp;=&nbsp;12,000, H&nbsp;=&nbsp;13,000&nbsp;min&middot;Nm).
   </p>
 
-  <h2>III. Methodology and Model Architecture</h2>
+  <div class="figure-wrap">
+    <img src="file:///c:/Users/moham/Downloads/Intelligent%20Systems/AI4I-Predictive-Maintenance/reports/figures/osf_thresholds_by_type.png" alt="OSF Thresholds by Type">
+    <div class="figure-caption"><b>Fig. 2.</b> Exploratory physics boundary for Overstrain Failure (OSF): plotting Tool Wear &times; Torque separated by product tier (L, M, H) reveals zero-overlap thresholds at 11,000, 12,000, and 13,000 min&middot;Nm, motivating <code>Overstrain_Ratio</code>.</div>
+  </div>
 
-  <h3>A. PyTorch Data Pipeline and TabularMLP Architecture</h3>
-  <p class="no-indent">
-    Scaled feature matrices and targets are wrapped in PyTorch <code>TensorDataset</code> and <code>DataLoader</code> utilities (<code>batch_size=64</code>, shuffled during training). Because tabular telemetry lacks spatial grid structure, convolutional backbones are unsuitable; instead, we design a compact, regularized <code>TabularMLP</code> (3,137 parameters) explicitly factored into a shared <code>backbone</code> and a swappable linear <code>head</code>:
-  </p>
-  <div class="arch-box">Input (12)
- -&gt; Linear(12, 64) -&gt; BatchNorm1d -&gt; ReLU -&gt; Drop(0.2)
- -&gt; Linear(64, 32) -&gt; BatchNorm1d -&gt; ReLU -&gt; Drop(0.2)
-    [Shared Backbone: 3,104 params]
- -&gt; Head: Linear(32, 1) [Model 1]
-       or Linear(32, 5) [Model 2]</div>
-  <p class="no-indent">
-    For comparison, we also evaluated a deeper residual tabular network (<code>TabularResNet</code>, 18,177 parameters, dropout 0.3).
-  </p>
+  <h2>IV. Proposed Dual-Model PyTorch Methodology</h2>
 
-  <h3>B. Training Objective and Transfer Learning Strategy</h3>
+  <h3>A. Formal Problem Statement and Modular Architecture</h3>
   <p class="no-indent">
-    Both models optimize weighted <code>BCEWithLogitsLoss</code> using <code>AdamW</code> (weight decay 10<sup>&minus;4</sup>) for 60 epochs with best validation-loss checkpointing. For Model 1, a moderated positive class weight (<code>pos_weight=10.0</code>) balances recall without collapsing precision; the decision threshold (<i>t</i>&nbsp;=&nbsp;0.80) is subsequently tuned on validation F1.
+    Given standardized telemetry <b>x</b> &isin; &Ropf;<sup>12</sup>, Model 1 learns a binary failure estimator <i>f</i><sub>1</sub>(<b>x</b>) = &sigma;(<i>h</i><sub>1</sub>(&phi;<sub>&theta;</sub>(<b>x</b>))) &isin; (0, 1) predicting <i>y</i><sub>bin</sub> &isin; {0, 1}, while Model 2 learns a five-dimensional multi-label estimator <b>f</b><sub>2</sub>(<b>x</b>) = &sigma;(<i>h</i><sub>2</sub>(&phi;<sub>&theta;'</sub>(<b>x</b>))) &isin; (0, 1)<sup>5</sup> predicting <b>y</b><sub>modes</sub> &isin; {0, 1}<sup>5</sup> across {TWF, HDF, PWF, OSF, RNF}.
   </p>
   <p>
-    For Model 2 (5-label diagnosis), per-mode weights use &radic;(<i>n</i><sub>neg</sub>/<i>n</i><sub>pos</sub>) to stabilize gradients on ultra-rare classes. We compare three training regimes: (1) random initialization from scratch (lr&nbsp;=&nbsp;10<sup>&minus;3</sup>), (2) loading Model 1's pretrained backbone with frozen weights (165 trainable head parameters, lr&nbsp;=&nbsp;2&times;10<sup>&minus;3</sup>), and (3) end-to-end fine-tuning of the pretrained backbone with a lower learning rate (lr&nbsp;=&nbsp;5&times;10<sup>&minus;4</sup>). Per-mode decision thresholds are tuned strictly on the validation set.
+    Implemented in PyTorch [10] with <code>TensorDataset</code> and <code>DataLoader</code> batching (<code>batch_size=64</code>), our <code>TabularMLP</code> (3,137 total parameters for Model 1) explicitly decouples the representation encoder &phi;<sub>&theta;</sub> (<code>backbone</code>, 3,104 parameters) from the linear classifier <i>h</i> (<code>head</code>), as illustrated in Fig.&nbsp;3. Each hidden block applies <code>Linear &rarr; BatchNorm1d &rarr; ReLU &rarr; Dropout(0.2)</code> to stabilize activations and curb overfitting. Following Gorishniy <i>et al.</i> [8], we benchmarked <code>TabularMLP</code> against a deeper skip-connected <code>TabularResNet</code> (18,177 parameters, dropout 0.3).
   </p>
 
-  <h2>IV. Experimental Results and Evaluation</h2>
+  <!-- Architecture SVG Illustration -->
+  <div class="figure-wrap">
+    <div class="svg-frame">
+      <svg viewBox="0 0 430 165" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2F6B4F"/>
+          </marker>
+        </defs>
+        <!-- Input -->
+        <rect x="6" y="48" width="66" height="66" rx="5" fill="#F5F0E1" stroke="#333" stroke-width="1"/>
+        <text x="39" y="72" text-anchor="middle" font-size="9.5" font-weight="bold">Input x</text>
+        <text x="39" y="86" text-anchor="middle" font-size="8.5" fill="#444">12 Features</text>
+        <text x="39" y="99" text-anchor="middle" font-size="8" fill="#555">(3 OHE + 9 Cont)</text>
+        <line x1="72" y1="81" x2="88" y2="81" stroke="#2F6B4F" stroke-width="1.3" marker-end="url(#arr2)"/>
+
+        <!-- Backbone dashed container -->
+        <rect x="90" y="16" width="194" height="128" rx="6" fill="#F4F9F6" stroke="#2F6B4F" stroke-width="1.2" stroke-dasharray="4,2"/>
+        <text x="187" y="31" text-anchor="middle" font-size="9" font-weight="bold" fill="#2F6B4F">Shared Backbone &phi;(x) &mdash; 3,104 params</text>
+
+        <!-- Block 1 -->
+        <rect x="98" y="42" width="82" height="78" rx="4" fill="#FFFFFF" stroke="#2F6B4F" stroke-width="1"/>
+        <text x="139" y="58" text-anchor="middle" font-size="8.8" font-weight="bold">Hidden 1</text>
+        <text x="139" y="72" text-anchor="middle" font-size="8.2">Linear(12&rarr;64)</text>
+        <text x="139" y="85" text-anchor="middle" font-size="8.2">BatchNorm1d</text>
+        <text x="139" y="98" text-anchor="middle" font-size="8.2">ReLU + Drop(.2)</text>
+
+        <line x1="180" y1="81" x2="192" y2="81" stroke="#2F6B4F" stroke-width="1.3" marker-end="url(#arr2)"/>
+
+        <!-- Block 2 -->
+        <rect x="194" y="42" width="82" height="78" rx="4" fill="#FFFFFF" stroke="#2F6B4F" stroke-width="1"/>
+        <text x="235" y="58" text-anchor="middle" font-size="8.8" font-weight="bold">Hidden 2</text>
+        <text x="235" y="72" text-anchor="middle" font-size="8.2">Linear(64&rarr;32)</text>
+        <text x="235" y="85" text-anchor="middle" font-size="8.2">BatchNorm1d</text>
+        <text x="235" y="98" text-anchor="middle" font-size="8.2">ReLU + Drop(.2)</text>
+
+        <text x="187" y="136" text-anchor="middle" font-size="7.1" font-style="italic" fill="#2F6B4F">Saved as model_1_backbone.pth &rarr; Fine-tuned in Model 2</text>
+
+        <!-- Branch arrows -->
+        <path d="M 284 62 L 308 42" stroke="#2F6B4F" stroke-width="1.3" fill="none" marker-end="url(#arr2)"/>
+        <path d="M 284 100 L 308 120" stroke="#2F6B4F" stroke-width="1.3" fill="none" marker-end="url(#arr2)"/>
+
+        <!-- Head 1 -->
+        <rect x="310" y="16" width="114" height="54" rx="5" fill="#2F6B4F" stroke="#1E4A36" stroke-width="1"/>
+        <text x="367" y="33" text-anchor="middle" font-size="9" font-weight="bold" fill="#FFF">Model 1 Head</text>
+        <text x="367" y="46" text-anchor="middle" font-size="8.2" fill="#F5F0E1">Linear(32&rarr;1) + &sigma;</text>
+        <text x="367" y="59" text-anchor="middle" font-size="8" fill="#E8DFC8">Binary Failure (t=0.80)</text>
+
+        <!-- Head 2 -->
+        <rect x="310" y="92" width="114" height="54" rx="5" fill="#E8DFC8" stroke="#2F6B4F" stroke-width="1.2"/>
+        <text x="367" y="109" text-anchor="middle" font-size="9" font-weight="bold" fill="#2F6B4F">Model 2 Head</text>
+        <text x="367" y="122" text-anchor="middle" font-size="8.2" fill="#222">Linear(32&rarr;5) + &sigma;</text>
+        <text x="367" y="135" text-anchor="middle" font-size="8" fill="#333">TWF, HDF, PWF, OSF, RNF</text>
+      </svg>
+    </div>
+    <div class="figure-caption"><b>Fig. 3.</b> Modular <code>TabularMLP</code> design: Model 1 learns a 32-dimensional failure representation (&phi;) that is transferred and fine-tuned into Model 2's 5-mode multi-label classifier.</div>
+  </div>
+
+  <h3>B. Imbalanced Loss Formulation, Transfer Learning, and Thresholding</h3>
+  <p class="no-indent">
+    Both models are trained for 60 epochs with <code>AdamW</code> [9] (weight decay 10<sup>&minus;4</sup>), saving the checkpoint with minimum validation loss. For Model 1, we minimize weighted binary cross-entropy on raw logits <i>z</i>:
+  </p>
+  <div class="equation">
+    <div class="eq-body">&Lscr;<sub>bin</sub> = &minus;[ w<sub>+</sub> y log &sigma;(z) + (1 &minus; y) log(1 &minus; &sigma;(z)) ]</div>
+    <div class="eq-num">(5)</div>
+  </div>
+  <p class="no-indent">
+    Comparing raw inverse prevalence (<i>w</i><sub>+</sub>&nbsp;=&nbsp;28.5) against moderated weighting (<i>w</i><sub>+</sub>&nbsp;=&nbsp;10.0) showed that <i>w</i><sub>+</sub>&nbsp;=&nbsp;10.0 prevents precision collapse while preserving high recall. For Model 2, each failure mode <i>m</i> &isin; {1..5} receives damped square-root class weighting to stabilize ultra-rare gradients:
+  </p>
+  <div class="equation">
+    <div class="eq-body">&Lscr;<sub>multi</sub> = (1/5) &Sigma;<sub>m=1..5</sub> &Lscr;<sub>bin</sub>(z<sub>m</sub>, y<sub>m</sub>; w<sub>m</sub>),&nbsp;&nbsp;w<sub>m</sub> = &radic;(N<sub>neg,m</sub> / N<sub>pos,m</sub>)</div>
+    <div class="eq-num">(6)</div>
+  </div>
+  <p class="no-indent">
+    To rigorously evaluate transfer learning [6], we compare three Model 2 regimes: (1) random initialization from scratch (lr&nbsp;=&nbsp;10<sup>&minus;3</sup>); (2) loading <code>model_1_backbone.pth</code> with frozen parameters (only 165 head weights updated, lr&nbsp;=&nbsp;2&times;10<sup>&minus;3</sup>); and (3) end-to-end fine-tuning of backbone and head at a conservative learning rate (lr&nbsp;=&nbsp;5&times;10<sup>&minus;4</sup>). Because weighted BCE shifts probability calibration upward, optimal decision thresholds are tuned strictly on the Validation split to maximize F1:
+  </p>
+  <div class="equation">
+    <div class="eq-body">t<sub>m</sub><sup>*</sup> = arg max<sub>t &isin; [0.10, 0.90]</sub> F<sub>1</sub>(D<sub>val</sub>; t)</div>
+    <div class="eq-num">(7)</div>
+  </div>
+
+  <h2>V. Experimental Results and Evaluation</h2>
 
   <h3>A. Validation Configuration Comparisons</h3>
   <p class="no-indent">
-    Tables I and II summarize the validation experiments used for model selection prior to touching the held-out test set. Engineering the four physics features yielded a <b>+0.0976</b> jump in Validation PR-AUC for Model 1, while the compact <code>TabularMLP</code> outperformed the heavier <code>TabularResNet</code> (0.7306 vs. 0.7248 PR-AUC) with 5.8&times; fewer parameters.
+    Following Saito and Rehmsmeier [7], we prioritize PR-AUC as our primary validation selection metric. As shown in Table I and Fig.&nbsp;4, incorporating the four engineered physics features increased Model 1 Validation PR-AUC by <b>+0.0976</b> (0.6330 &rarr; 0.7306). Notably, the compact <code>TabularMLP</code> (3,137 params) outperformed the 5.8&times; larger <code>TabularResNet</code> (18,177 params) on both PR-AUC and ROC-AUC, confirming that domain features reduce required model capacity. Tuning the Model 1 threshold on validation to <i>t</i><sup>*</sup>&nbsp;=&nbsp;0.80 raised validation F1 from 0.5811 to <b>0.7451</b> (98.27% accuracy).
   </p>
 
   <div class="table-wrap">
@@ -450,8 +606,13 @@
     </table>
   </div>
 
+  <div class="figure-wrap">
+    <img src="file:///c:/Users/moham/Downloads/Intelligent%20Systems/AI4I-Predictive-Maintenance/reports/figures/model_1_loss_curves.png" alt="Model 1 Loss Curves">
+    <div class="figure-caption"><b>Fig. 4.</b> Model 1 training and validation weighted BCE loss curves over 60 epochs across Configs A, B, and C, demonstrating smoother convergence and lower validation loss with engineered physics features.</div>
+  </div>
+
   <p class="no-indent">
-    For Model 2 (Table II), freezing Model 1's backbone underperformed because binary failure features must specialize to distinguish competing mechanisms. End-to-end fine-tuning achieved the best validation Macro PR-AUC (0.5216) and 4-Mode PR-AUC excluding RNF (0.6477), confirming positive knowledge transfer.
+    Table II reports the three-way transfer learning study for Model 2. Freezing Model 1's backbone degraded performance (4-mode PR-AUC 0.5102) because binary failure embeddings collapse distinct physical failure boundaries into a single risk manifold. Unfreezing and fine-tuning the backbone achieved the highest Validation Macro PR-AUC (<b>0.5216</b>) and 4-Mode PR-AUC excluding RNF (<b>0.6477</b>, +0.0507 over scratch), validating warm-start transfer learning.
   </p>
 
   <div class="table-wrap">
@@ -488,18 +649,18 @@
     </table>
   </div>
 
-  <h3>B. Held-Out Test Set Performance (n = 1,500)</h3>
+  <h3>B. Held-Out Test Set Evaluation (n = 1,500)</h3>
   <p class="no-indent">
-    Evaluated once on the untouched Test split (51 binary failures), Model 1 generalized strongly: <b>Accuracy&nbsp;=&nbsp;0.9787</b>, <b>Precision&nbsp;=&nbsp;0.6667</b>, <b>Recall&nbsp;=&nbsp;0.7451</b>, <b>F1&nbsp;=&nbsp;0.7037</b>, <b>PR-AUC&nbsp;=&nbsp;0.7978</b>, and <b>ROC-AUC&nbsp;=&nbsp;0.9801</b> (Fig.&nbsp;1).
+    Evaluated once on the untouched Test split (51 binary failures) at <i>t</i>&nbsp;=&nbsp;0.80, Model 1 achieved <b>Accuracy&nbsp;=&nbsp;0.9787</b>, <b>Precision&nbsp;=&nbsp;0.6667</b>, <b>Recall&nbsp;=&nbsp;0.7451</b>, <b>F1&nbsp;=&nbsp;0.7037</b>, <b>PR-AUC&nbsp;=&nbsp;0.7978</b>, and <b>ROC-AUC&nbsp;=&nbsp;0.9801</b> (Fig.&nbsp;5), outperforming validation PR-AUC and confirming absence of overfitting.
   </p>
 
   <div class="figure-wrap">
     <img src="file:///c:/Users/moham/Downloads/Intelligent%20Systems/AI4I-Predictive-Maintenance/reports/figures/model_1_test_pr_curve.png" alt="Model 1 PR Curve">
-    <div class="figure-caption"><b>Fig. 1.</b> Model 1 Precision-Recall curve on the held-out Test set (<i>n</i>&nbsp;=&nbsp;1,500), achieving PR-AUC&nbsp;=&nbsp;0.7978 against the 0.0340 random positive-rate baseline.</div>
+    <div class="figure-caption"><b>Fig. 5.</b> Model 1 Precision-Recall curve on the held-out Test set (<i>n</i>&nbsp;=&nbsp;1,500), achieving PR-AUC&nbsp;=&nbsp;0.7978 vs. the 0.0340 positive-rate baseline.</div>
   </div>
 
   <p class="no-indent">
-    Table III and Fig.&nbsp;2 present Model 2's held-out multi-label diagnosis results. Overall, Model 2 achieved <b>4-Mode PR-AUC&nbsp;=&nbsp;0.7184</b> (Macro PR-AUC&nbsp;=&nbsp;0.5758, Macro F1&nbsp;=&nbsp;0.4877, Micro F1&nbsp;=&nbsp;0.3241). Physics-governed modes (OSF, PWF, HDF) achieved ROC-AUC&nbsp;&gt;&nbsp;0.997 and PR-AUC between 0.8632 and 0.9506, with HDF reaching 100% precision.
+    Table III, Fig.&nbsp;6, and Fig.&nbsp;7 detail Model 2's held-out multi-label diagnosis results. Overall, fine-tuned Model 2 achieved <b>4-Mode PR-AUC&nbsp;=&nbsp;0.7184</b>, Macro PR-AUC&nbsp;=&nbsp;0.5758, Macro F1&nbsp;=&nbsp;0.4877, and Micro F1&nbsp;=&nbsp;0.3241. All three deterministic physics modes (OSF, PWF, HDF) exceeded 0.997 ROC-AUC and 0.863 PR-AUC, with HDF achieving 100% precision (zero false positives across 1,482 negative test rows).
   </p>
 
   <div class="table-wrap">
@@ -574,17 +735,17 @@
 
   <div class="figure-wrap">
     <img src="file:///c:/Users/moham/Downloads/Intelligent%20Systems/AI4I-Predictive-Maintenance/reports/figures/model_2_test_per_mode_metrics.png" alt="Model 2 Per-Mode Metrics">
-    <div class="figure-caption"><b>Fig. 2.</b> Held-out Test F1-score (at validation-tuned thresholds) and PR-AUC across all five failure mechanisms for fine-tuned Model 2.</div>
+    <div class="figure-caption"><b>Fig. 6.</b> Held-out Test F1-score (at validation-tuned thresholds) and PR-AUC across all five failure mechanisms for fine-tuned Model 2.</div>
   </div>
 
   <div class="figure-wrap">
     <img src="file:///c:/Users/moham/Downloads/Intelligent%20Systems/AI4I-Predictive-Maintenance/reports/figures/model_2_test_confusion_matrices.png" alt="Model 2 Confusion Matrices">
-    <div class="figure-caption"><b>Fig. 3.</b> Per-mode confusion matrices on the held-out Test set (<i>n</i>&nbsp;=&nbsp;1,500), illustrating low false-positive counts on HDF, PWF, and OSF.</div>
+    <div class="figure-caption"><b>Fig. 7.</b> Per-mode confusion matrices on the held-out Test set (<i>n</i>&nbsp;=&nbsp;1,500), demonstrating minimal false alarms on HDF (0 FP), PWF (3 FP), and OSF (3 FP).</div>
   </div>
 
   <h3>C. Reloaded End-to-End Inference Verification</h3>
   <p class="no-indent">
-    Reloading serialized <code>.joblib</code> preprocessors and <code>.pth</code> weights via <code>torch.load(..., weights_only=True)</code> without retraining yielded 4/4 accurate diagnoses on unseen synthetic operating regimes (Table IV).
+    Reloading serialized <code>.joblib</code> preprocessors and <code>.pth</code> state dictionaries via <code>torch.load(..., weights_only=True)</code> without retraining achieved 4/4 correct predictions across unseen synthetic operating regimes (Table IV).
   </p>
 
   <div class="table-wrap">
@@ -627,34 +788,40 @@
     </table>
   </div>
 
-  <h2>V. Interactive Streamlit Platform</h2>
+  <h2>VI. Modular Streamlit Deployment Platform</h2>
   <p class="no-indent">
-    To bridge modeling and practical decision support, we decoupled the PyTorch inference backend (<code>src/</code>) from a modular multi-page Streamlit frontend (<code>app/</code>) organized with <code>st.navigation</code> and <code>st.cache_resource</code>:
+    To demonstrate operational usability, we separated the PyTorch inference engine (<code>src/</code>: model definition, physics engineering, reloaded preprocessor, predictor, SQLite store) from a modular multi-page Streamlit frontend (<code>app/</code>: <code>st.navigation</code>, <code>@st.cache_resource</code>, custom beige-and-green theme):
   </p>
   <ul>
-    <li><b>Dashboard:</b> Displays model health status, live app prediction analytics from SQLite, and UCI reference dataset baselines.</li>
-    <li><b>Prediction, Diagnosis &amp; What-If Analysis:</b> Accepts numeric sensor inputs or preset regimes, reports Model 1 probability and UI risk level (Low/Medium/High), ranks Model 2 mechanism indicators against their thresholds, and enables interactive side-by-side <i>what-if</i> scenario comparisons.</li>
-    <li><b>Batch Prediction:</b> Validates uploaded CSV files, scores multiple machines simultaneously, visualizes risk/mode summaries, and exports predictions.</li>
-    <li><b>Model Performance &amp; History:</b> Surfaces held-out Test curves, Hamming loss, validation comparisons, and searchable SQLite prediction logs (<code>data/app/history.db</code>).</li>
+    <li><b>Dashboard:</b> Monitors model load status, live SQLite prediction analytics, and 10,000-row UCI reference baselines.</li>
+    <li><b>Prediction, Diagnosis &amp; What-If Analysis:</b> Accepts numeric telemetry or preset regimes, reports Model 1 score with UI risk buckets (Low &lt; 0.30, Medium 0.30&ndash;0.80, High &ge; 0.80), ranks Model 2 mechanism indicators against per-mode thresholds, and runs side-by-side <i>what-if</i> scenario comparisons.</li>
+    <li><b>Batch Prediction:</b> Validates CSV schemas and sensor types, scores multiple machines in batch, plots risk/mode summaries, and exports results.</li>
+    <li><b>Model Performance &amp; History:</b> Renders held-out Test curves, Hamming loss, validation comparisons, and searchable SQLite logs (<code>data/app/history.db</code>).</li>
   </ul>
 
-  <h2>VI. Limitations and Future Work</h2>
+  <h2>VII. Limitations and Future Work</h2>
   <p class="no-indent">
-    Four limitations bound system performance and deployment scope: (1) <b>Synthetic data:</b> AI4I 2020 is generated by deterministic and stochastic rules, so this application is a research prototype rather than a certified industrial safety system; (2) <b>Random Failures (RNF):</b> injected as a sensor-independent 0.1% coin flip (only 2 test positives), capping PR-AUC near the 0.005 noise floor; (3) <b>Stochastic Tool Wear (TWF):</b> tool replacement occurs randomly within 200&ndash;240 minutes, allowing strong risk-window ranking (ROC-AUC&nbsp;=&nbsp;0.9445) but low exact-step precision (PR-AUC&nbsp;=&nbsp;0.1771); and (4) <b>Uncalibrated probabilities:</b> raw sigmoid scores reflect weighted-BCE ranking rather than calibrated failure probabilities. Future work includes sequential modeling (1D-CNN/LSTM) over rolling telemetry windows, temperature-scaling calibration, and permutation feature importance.
+    Four engineering boundaries constrain this prototype: (1) <b>Synthetic benchmark:</b> AI4I 2020 is generated by mathematical rules, so this system is an educational prototype rather than a validated industrial safety controller; (2) <b>Irreducible noise (RNF):</b> Random failures are injected as a sensor-independent 0.1% coin flip (2 test positives), bounding PR-AUC at the 0.005 noise floor; (3) <b>Stochastic Tool Wear (TWF):</b> Tool failure occurs randomly inside 200&ndash;240 minutes, enabling strong risk-window ranking (ROC-AUC&nbsp;=&nbsp;0.9445) but low exact-step precision (PR-AUC&nbsp;=&nbsp;0.1771) without sequential history; and (4) <b>Uncalibrated scores:</b> Weighted-BCE sigmoid outputs rank risk accurately but are not calibrated true probabilities. Future work includes sequential 1D-CNN/LSTM modeling over rolling sensor windows, temperature-scaling calibration, and test-set permutation feature importance.
   </p>
 
-  <h2>VII. Conclusion</h2>
+  <h2>VIII. Conclusion</h2>
   <p class="no-indent">
-    We presented a leakage-free PyTorch predictive maintenance framework combining physics-informed feature engineering with transfer learning. Physics features increased binary failure PR-AUC by +0.0976 on validation and generalized to 0.7978 PR-AUC and 0.9801 ROC-AUC on the held-out test set. Fine-tuning the pretrained binary backbone improved multi-label root-cause diagnosis to 0.7184 4-mode PR-AUC, achieving high precision and recall across deterministic failure mechanisms (OSF, PWF, HDF). Finally, deploying the reloaded artifacts in a modular Streamlit platform with what-if analysis and SQLite history demonstrates a complete, reproducible deep learning workflow.
+    We designed, validated, and deployed a leakage-free PyTorch predictive maintenance framework combining physics-informed feature engineering with parameter transfer learning. Encoding four domain physics features lifted binary failure validation PR-AUC by +0.0976 and generalized to 0.7978 PR-AUC and 0.9801 ROC-AUC on held-out test data. Fine-tuning Model 1's pretrained backbone improved multi-label diagnosis to 0.7184 4-mode PR-AUC, achieving strong precision and recall across deterministic failure mechanisms (OSF, PWF, HDF). Packaging the reloaded artifacts inside a modular Streamlit platform with interactive what-if analysis and SQLite persistence demonstrates a complete, reproducible deep learning workflow.
   </p>
 
   <h2>References</h2>
   <ol class="references">
-    <li>[1] W. Zhang, D. Yang, and H. Wang, &ldquo;Data-driven methods for predictive maintenance of industrial equipment: A survey,&rdquo; <i>IEEE Systems Journal</i>, vol. 13, no. 3, pp. 2213&ndash;2227, Sep. 2019.</li>
-    <li>[2] S. Matzka, &ldquo;Explainable artificial intelligence for predictive maintenance applications,&rdquo; in <i>Proc. 3rd Int. Conf. Artificial Intelligence for Industries (AI4I)</i>, Irvine, CA, USA, 2020, pp. 69&ndash;74. Dataset: UCI Machine Learning Repository, ID 601.</li>
-    <li>[3] A. Paszke <i>et al.</i>, &ldquo;PyTorch: An imperative style, high-performance deep learning library,&rdquo; in <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 32, 2019.</li>
-    <li>[4] F. Pedregosa <i>et al.</i>, &ldquo;Scikit-learn: Machine learning in Python,&rdquo; <i>Journal of Machine Learning Research</i>, vol. 12, pp. 2825&ndash;2830, 2011.</li>
-    <li>[5] S. J. Pan and Q. Yang, &ldquo;A survey on transfer learning,&rdquo; <i>IEEE Transactions on Knowledge and Data Engineering</i>, vol. 22, no. 10, pp. 1345&ndash;1359, Oct. 2010.</li>
+    <li>[1] W. Zhang, D. Yang, and H. Wang, &ldquo;Data-driven methods for predictive maintenance of industrial equipment: A survey,&rdquo; <i>IEEE Systems Journal</i>, vol. 13, no. 3, pp. 2213&ndash;2227, Sep. 2019. Available: <a href="https://doi.org/10.1109/JSYST.2019.2905565">https://doi.org/10.1109/JSYST.2019.2905565</a></li>
+    <li>[2] J. Gama, R. P. Ribeiro, and B. Veloso, &ldquo;Data-driven predictive maintenance,&rdquo; <i>IEEE Intelligent Systems</i> (IEEE Computer Society), vol. 37, no. 4, pp. 27&ndash;29, Jul.&ndash;Aug. 2022. Available: <a href="https://doi.org/10.1109/MIS.2022.3167561">https://doi.org/10.1109/MIS.2022.3167561</a></li>
+    <li>[3] B. Chen, J. Wan, A. Celesti, D. Li, H. Abbas, and Q. Zhang, &ldquo;Edge computing in IoT-based manufacturing,&rdquo; <i>IEEE Communications Magazine</i> (IEEE ComSoc), vol. 56, no. 9, pp. 103&ndash;109, Sep. 2018. Available: <a href="https://doi.org/10.1109/MCOM.2018.1701231">https://doi.org/10.1109/MCOM.2018.1701231</a></li>
+    <li>[4] S. Matzka, &ldquo;Explainable artificial intelligence for predictive maintenance applications,&rdquo; in <i>Proc. 3rd Int. Conf. Artificial Intelligence for Industries (AI4I)</i>, Irvine, CA, USA, 2020, pp. 69&ndash;74. Available: <a href="https://doi.org/10.1109/AI4I49448.2020.00023">https://doi.org/10.1109/AI4I49448.2020.00023</a> (Dataset: <a href="https://archive.ics.uci.edu/dataset/601/ai4i">https://archive.ics.uci.edu/dataset/601/ai4i</a>)</li>
+    <li>[5] M. S. Santos, J. P. Soares, P. H. Abreu, H. Ara&uacute;jo, and J. Santos, &ldquo;Cross-validation for imbalanced datasets: Avoiding overoptimistic and overfitting approaches [Research Frontier],&rdquo; <i>IEEE Computational Intelligence Magazine</i> (IEEE CIS), vol. 13, no. 4, pp. 59&ndash;76, Nov. 2018. Available: <a href="https://doi.org/10.1109/MCI.2018.2866730">https://doi.org/10.1109/MCI.2018.2866730</a></li>
+    <li>[6] S. J. Pan and Q. Yang, &ldquo;A survey on transfer learning,&rdquo; <i>IEEE Transactions on Knowledge and Data Engineering</i> (IEEE Computer Society), vol. 22, no. 10, pp. 1345&ndash;1359, Oct. 2010. Available: <a href="https://doi.org/10.1109/TKDE.2009.191">https://doi.org/10.1109/TKDE.2009.191</a></li>
+    <li>[7] T. Saito and M. Rehmsmeier, &ldquo;The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets,&rdquo; <i>PLOS ONE</i>, vol. 10, no. 3, p. e0118432, Mar. 2015. Available: <a href="https://doi.org/10.1371/journal.pone.0118432">https://doi.org/10.1371/journal.pone.0118432</a></li>
+    <li>[8] Y. Gorishniy, I. Rubachev, V. Khrulkov, and A. Babenko, &ldquo;Revisiting deep learning models for tabular data,&rdquo; in <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 34, 2021, pp. 18932&ndash;18943. Available: <a href="https://arxiv.org/abs/2106.11959">https://arxiv.org/abs/2106.11959</a></li>
+    <li>[9] I. Loshchilov and F. Hutter, &ldquo;Decoupled weight decay regularization,&rdquo; in <i>Proc. Int. Conf. Learning Representations (ICLR)</i>, 2019. Available: <a href="https://arxiv.org/abs/1711.05101">https://arxiv.org/abs/1711.05101</a></li>
+    <li>[10] A. Paszke <i>et al.</i>, &ldquo;PyTorch: An imperative style, high-performance deep learning library,&rdquo; in <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, vol. 32, 2019. Available: <a href="https://arxiv.org/abs/1912.01703">https://arxiv.org/abs/1912.01703</a></li>
+    <li>[11] F. Pedregosa <i>et al.</i>, &ldquo;Scikit-learn: Machine learning in Python,&rdquo; <i>Journal of Machine Learning Research</i>, vol. 12, pp. 2825&ndash;2830, 2011. Available: <a href="https://jmlr.org/papers/v12/pedregosa11a.html">https://jmlr.org/papers/v12/pedregosa11a.html</a></li>
   </ol>
 
 </div>
