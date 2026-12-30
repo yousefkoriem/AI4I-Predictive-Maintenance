@@ -2,7 +2,7 @@
 
 <p align="left">
   <a href="https://github.com/yousefkoriem/AI4I-Predictive-Maintenance"><img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repository" /></a>
-  <a href="https://yousefkoriem.github.io/AI4I-Predictive-Maintenance/"><img src="https://img.shields.io/badge/Project_Site-GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=38bdf8" alt="Project Site" /></a>
+  <a href="https://yousefkoriem.is-a.dev/AI4I-Predictive-Maintenance/"><img src="https://img.shields.io/badge/Project_Site-GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=38bdf8" alt="Project Site" /></a>
   <a href="https://github.com/yousefkoriem/AI4I-Predictive-Maintenance/blob/master/presentation/AI4I_Predictive_Maintenance_IEEE_Paper.pdf"><img src="https://img.shields.io/badge/Paper-IEEE_PDF-00629b?style=for-the-badge&logo=ieee&logoColor=white" alt="IEEE Paper PDF" /></a>
   <img src="https://img.shields.io/badge/PyTorch-2.x-ee4c2c?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
   <img src="https://img.shields.io/badge/Streamlit-Dashboard-ff4b4b?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" />
