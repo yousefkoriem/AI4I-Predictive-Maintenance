@@ -19,7 +19,7 @@ End-to-end **PyTorch** deep learning platform for industrial predictive maintena
 
 | Name | Student ID |
 | :--- | :---: |
-| **Yousef Koriem (Yousef Khaled)** | `230399` |
+| **Yousef Khaled** | `230399` |
 | **Ahmed Maher** | `230429` |
 | **Yousef Rady** | `230400` |
 | **Farah Ahmed** | `230238` |

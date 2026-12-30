@@ -63,7 +63,7 @@ PHYSICS_HINTS = {
 }
 
 # ---- About page: fill in contributions and GitHub URL ----------------------
-GITHUB_URL = "https://github.com/<your-username>/<your-repo>"
+GITHUB_URL = "https://github.com/yousefkoriem/AI4I-Predictive-Maintenance"
 TEAM = [
     {"Name": "Yousef Khaled", "ID": "230399", "Contribution": "<what they did>"},
     {"Name": "Ahmed Maher",   "ID": "230429", "Contribution": "<what they did>"},
